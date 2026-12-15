@@ -2,7 +2,7 @@
 
 Application web pour consulter les films à l'affiche du cinéma du peuple (données : [OMDb](https://www.omdbapi.com/)).
 
-**Dépôt GitHub :** <COLLE_ICI_LE_LIEN_DE_TON_DEPOT>
+**Dépôt GitHub :** https://github.com/bassemsassi/projet_cinema16-12-2026.git
 
 ## Lancer le projet
 
