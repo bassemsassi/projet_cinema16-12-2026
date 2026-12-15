@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Recherche – Cinéma du peuple</title>
+  <!-- Import map (chap. 9) : permet d'écrire import debounce from "lodash/debounce" dans search.js -->
+  <script type="importmap">
+    {
+      "imports": {
+        "lodash/debounce": "https://cdn.jsdelivr.net/npm/lodash-es@4.17.21/debounce.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Cinéma du peuple</a>
+    <nav aria-label="Navigation principale">
+      <a href="index.html">À l'affiche</a>
+      <a href="search.html" aria-current="page">Recherche</a>
+    </nav>
+  </header>
+  <main>
+    <h1 class="page-title">Rechercher un film</h1>
+    <form id="search-form" class="search" role="search" autocomplete="off">
+      <label for="search-input">Titre du film (en anglais de préférence)</label>
+      <input id="search-input" type="search" placeholder="Guardians of the Galaxy" autofocus>
+    </form>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <section class="grid" id="results" aria-label="Résultats de la recherche"></section>
+    <div class="actions">
+      <button id="load-more" class="button" type="button" hidden>Charger plus de résultats</button>
+    </div>
+  </main>
+  <footer class="site-footer">Données : <a href="https://www.omdbapi.com/">OMDb API</a></footer>
+  <script type="module" src="js/search.js"></script>
+</body>
+</html>

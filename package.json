@@ -1,0 +1,14 @@
+{
+  "name": "cinema",
+  "version": "1.0.0",
+  "description": "Mini-projet Cinéma : films à l'affiche avec l'API OMDb",
+  "type": "module",
+  "scripts": {
+    "start": "serve ."
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}

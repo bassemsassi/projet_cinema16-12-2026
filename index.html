@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>À l'affiche – Cinéma du peuple</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">Cinéma du peuple</a>
+    <nav aria-label="Navigation principale">
+      <a href="index.html" aria-current="page">À l'affiche</a>
+      <a href="search.html">Recherche</a>
+    </nav>
+  </header>
+  <main>
+    <h1 class="page-title">À l'affiche cette semaine</h1>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <section class="grid" id="trending" aria-label="Films tendances"></section>
+
+    <h2 class="section-title">Plus de films de 2024</h2>
+    <section class="grid" id="more-movies" aria-label="Autres films de 2024"></section>
+    <div class="actions">
+      <button id="load-more" class="button" type="button" hidden>Charger plus de films</button>
+    </div>
+  </main>
+  <footer class="site-footer">Données : <a href="https://www.omdbapi.com/">OMDb API</a></footer>
+  <script type="module" src="js/index.js"></script>
+</body>
+</html>
