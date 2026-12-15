@@ -1,0 +1,191 @@
+:root {
+  --night: #0c3b199a;
+  --surface: #451717e8;
+  --line: #632a5d;
+  --text: #eaf0f7;
+  --muted: #a7b6cb;
+  --marquee: #ffb627; /* l'ampoule du chapiteau : seul accent du site */
+  --radius: 10px;
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--text);
+  font: 400 1rem/1.6 var(--font-body);
+}
+
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--marquee); outline-offset: 3px; }
+
+/* En-tête : une rangée d'ampoules de chapiteau de cinéma */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem 2rem;
+  padding: 1rem clamp(1rem, 4vw, 3rem) 1.4rem;
+  position: relative;
+}
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 10px;
+  background: radial-gradient(circle at 10px 5px, var(--marquee) 0 3px, transparent 4px) 0 0 / 20px 10px repeat-x;
+}
+.brand {
+  font: 800 1.5rem/1 var(--font-display);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.site-header nav a {
+  font: 600 1rem/1 var(--font-display);
+  text-decoration: none;
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  padding: 0.7rem 1.35rem;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+.site-header nav a:hover { border-color: var(--marquee); }
+/* La page où l'on se trouve : bouton plein, couleur de l'ampoule */
+.site-header nav a[aria-current="page"] { background: var(--marquee); border-color: var(--marquee); color: var(--night); }
+
+main { max-width: 72rem; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 3rem) 3rem; }
+
+.page-title { font: 800 clamp(2rem, 5vw, 3.25rem)/1.05 var(--font-display); margin: 0 0 1.5rem; letter-spacing: -0.02em; }
+.section-title { font: 600 1.5rem/1.2 var(--font-display); margin: 3rem 0 1rem; }
+.status { min-height: 1.6em; color: var(--muted); margin: 0 0 1rem; }
+
+/* Grille de cartes-affiches */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 1.5rem 1.25rem; }
+.card { display: flex; flex-direction: column; background: var(--surface); border-radius: var(--radius); overflow: hidden; }
+.card__poster { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; background: var(--line); }
+.card__poster--empty { display: grid; place-items: center; color: var(--muted); font-size: 0.9rem; }
+.card__body { padding: 0.8rem 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
+.card__title { font: 600 1.05rem/1.25 var(--font-display); margin: 0; }
+.card__year { margin: 0; color: var(--muted); font-size: 0.875rem; }
+.card__plot { margin: 0.25rem 0; font-size: 0.875rem; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.card__link { margin-top: auto; padding-top: 0.5rem; color: var(--marquee); font-weight: 500; }
+
+/* Recherche */
+.search { display: grid; gap: 0.4rem; max-width: 36rem; margin-bottom: 1rem; }
+.search label { color: var(--muted); font-size: 0.9rem; }
+.search input {
+  font: inherit; color: var(--text); background: var(--surface);
+  border: 2px solid var(--line); border-radius: var(--radius); padding: 0.75rem 1rem;
+}
+.search input:focus { border-color: var(--marquee); outline: none; }
+
+.actions { display: flex; justify-content: center; margin-top: 2rem; }
+.button {
+  font: 600 1rem var(--font-display); color: var(--night); background: var(--marquee);
+  border: 0; border-radius: 999px; padding: 0.75rem 1.75rem; cursor: pointer;
+}
+.button:hover { filter: brightness(1.08); }
+.button:disabled { opacity: 0.6; cursor: wait; }
+.button[hidden] { display: none; }
+.back { color: var(--muted); }
+
+/* Page détail */
+.detail { display: grid; grid-template-columns: minmax(0, 18rem) 1fr; gap: 2rem 3rem; align-items: start; }
+.detail__poster { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: var(--radius); background: var(--line); }
+.detail__info h1 { font: 800 clamp(2rem, 4vw, 3rem)/1.05 var(--font-display); margin: 0 0 0.5rem; letter-spacing: -0.02em; }
+.detail__meta { margin: 0 0 1rem; color: var(--muted); }
+.detail__plot { max-width: 65ch; margin: 1.25rem 0 1.5rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0; }
+.chips li { border: 1px solid var(--marquee); color: var(--marquee); border-radius: 999px; padding: 0.15rem 0.8rem; font-size: 0.875rem; }
+.facts { margin: 0; display: grid; gap: 0.6rem; max-width: 40rem; }
+.facts__row { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; border-top: 1px solid var(--line); padding-top: 0.6rem; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+
+.site-footer { padding: 1.5rem; text-align: center; color: var(--muted); font-size: 0.875rem; border-top: 1px solid var(--line); }
+
+@media (max-width: 40rem) {
+  .detail { grid-template-columns: 1fr; }
+  .detail__poster { max-width: 14rem; }
+  .facts__row { grid-template-columns: 1fr; gap: 0.1rem; }
+}
+
+/* ==========================================================
+   PAGE D'ACCUEIL (body.home) : plus de couleur et de vie
+   ========================================================== */
+.home {
+  --coral: #ff6b57;
+  --teal: #2ec4b6;
+  --violet: #9b8cff;
+  --sky: #4cc9f0;
+  --pink: #ff5d9e;
+  /* de grandes lueurs de couleur derrière le contenu */
+  background:
+    radial-gradient(60rem 30rem at 85% -5%, rgba(155, 140, 255, 0.28), transparent 60%),
+    radial-gradient(50rem 28rem at 0% 20%, rgba(255, 93, 158, 0.16), transparent 60%),
+    radial-gradient(50rem 30rem at 100% 75%, rgba(46, 196, 182, 0.14), transparent 60%),
+    var(--night);
+  background-attachment: fixed;
+}
+
+/* Bandeau d'accueil : dégradé coloré qui se déplace lentement */
+.hero {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  padding: clamp(1.75rem, 5vw, 3.5rem);
+  border-radius: 18px;
+  background: linear-gradient(120deg, #1f3a73, #5a3aa5, #b0376f, #e0653f, #5a3aa5, #1f3a73);
+  background-size: 300% 300%;
+  animation: hero-glisse 22s ease-in-out infinite;
+}
+.hero .page-title { margin-bottom: 0.6rem; }
+.hero__text { margin: 0 0 1.5rem; max-width: 34rem; font-size: 1.15rem; color: #fff; opacity: 0.92; }
+.hero .button { display: inline-block; text-decoration: none; }
+@keyframes hero-glisse {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Titres de section : une barre multicolore en dessous */
+.home .section-title { margin-top: 3.25rem; }
+.home .section-title::after {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: 5px;
+  margin-top: 0.5rem;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--marquee), var(--coral), var(--pink), var(--violet), var(--sky));
+}
+
+/* Cartes : chacune a sa couleur d'accent, qui revient en boucle */
+.home .card {
+  --accent: var(--marquee);
+  border-top: 4px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.home .card:nth-child(6n + 2) { --accent: var(--coral); }
+.home .card:nth-child(6n + 3) { --accent: var(--teal); }
+.home .card:nth-child(6n + 4) { --accent: var(--violet); }
+.home .card:nth-child(6n + 5) { --accent: var(--pink); }
+.home .card:nth-child(6n + 6) { --accent: var(--sky); }
+
+.home .card__poster { transition: transform 0.35s ease; }
+.home .card:hover { transform: translateY(-6px); box-shadow: 0 14px 28px -14px var(--accent); }
+.home .card:hover .card__poster { transform: scale(1.04); }
+.home .card__year { color: var(--accent); font-weight: 500; }
+.home .card__link { color: var(--accent); }
+.home .card__link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero { animation: none; }
+  .home .card, .home .card__poster { transition: none; }
+}
